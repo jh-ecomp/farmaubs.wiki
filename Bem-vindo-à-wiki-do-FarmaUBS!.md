@@ -3,4 +3,4 @@ O FarmaUBS é um gerenciador de estoque voltado para a realidade das UBSs de Par
 
 Navegue pela wiki para saber mais:
 * Onboarding & Kickoff
-* Migrations
+* [Migrations](https://github.com/jh-ecomp/farmaubs/wiki/Migrations)
