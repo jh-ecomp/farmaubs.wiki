@@ -271,7 +271,7 @@ Esta decisão deve ser revisitada caso:
 - [[ADR-004|Registro de Decisões de Arquitetura I ‐ Arquitetura de Software#adr-004---estratégia-de-comunicação-entre-módulos-internos]] - Estratégia de comunicação entre módulos internos (efeitos assíncronos disparados após commit, fora do escopo transacional do bloqueio)
 - ADR-015 - SGBD (PostgreSQL, suporte nativo a `SELECT ... FOR UPDATE`)
 
-## ADR-009 - Processamento de Relatórios e Exportações
+## ADR-009 - Processamento de relatórios e exportações
 
 ### Contexto
 
@@ -345,12 +345,7 @@ Esta decisão deve ser revisitada caso:
 - ADR-023 - Containerização e orquestração (worker do outbox no mesmo container)
 
 
-## ADR-010 - Motor de Previsão de Demanda
-
-Criado por: João Henrique
-
-### Status
-🟢 Decidido e documentado - 24/07/2026
+## ADR-010 - Motor de previsão de demanda
 
 ### Contexto
 
