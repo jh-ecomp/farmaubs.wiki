@@ -68,7 +68,7 @@ Esta decisão deve ser revisitada caso surja, no futuro, uma necessidade de esca
 - [[ADR-004|Registro de Decisões de Arquitetura I ‐ Arquitetura de Software#adr-004---estratégia-de-comunicação-entre-módulos-internos]] - Estratégia de comunicação entre módulos internos (`LISTEN/NOTIFY` para o outbox pattern)
 - [[ADR-008|Registro de Decisões de Arquitetura II ‐ Backend#adr-008---consistência-transacional-em-operações-de-estoque]] - Consistência transacional em operações de estoque (`SELECT ... FOR UPDATE`)
 - [ADR-016](#adr-016---modelagem-multi-tenant-no-banco) - Modelagem multi-tenant no banco
-- [ADR-017](#adr-017---estratégia-de-particionamentoarquivamento-de-histórico) - Estratégia de particionamento/arquivamento de histórico
+- [ADR-017](#adr-017---estratégia-de-particionamento-de-histórico) - Estratégia de particionamento/arquivamento de histórico
 
 ## ADR-016 - Modelagem multi-tenant no banco
 
@@ -136,7 +136,7 @@ Esta decisão deve ser revisitada caso:
 - [[ADR-003|Registro de Decisões de Arquitetura I ‐ Arquitetura de Software#adr-003---arquitetura-interna-do-backend-hexagonal--ports--adapters]] - Arquitetura interna do backend (interceptor de propagação de contexto como parte do adaptador de repositório)
 - [[ADR-006|Registro de Decisões de Arquitetura II ‐ Backend#adr-006---modelo-de-autenticação-e-autorização]] - Modelo de autenticação e autorização (origem do escopo de tenant na sessão)
 - [ADR-015](#adr-015---sgbd) - SGBD (PostgreSQL, suporte nativo a RLS)
-- [ADR-017](#adr-017---estratégia-de-particionamentoarquivamento-de-histórico) - Estratégia de particionamento/arquivamento de histórico
+- [ADR-017](#adr-017---estratégia-de-particionamento-de-histórico) - Estratégia de particionamento/arquivamento de histórico
 
 ## ADR-017 - Estratégia de particionamento de histórico
 
@@ -261,7 +261,7 @@ Esta decisão deve ser revisitada caso:
 ### Decisões relacionadas
 - [[ADR-001|Registro de Decisões de Arquitetura I ‐ Arquitetura de Software#adr-001---estilo-de-decomposição-e-comunicação-da-arquitetura]] - Estilo de decomposição e comunicação (ausência de necessidade de escala horizontal nesta fase)
 - [[ADR-005|Registro de Decisões de Arquitetura II ‐ Backend#adr-005---linguagem-e-framework-do-backend]] - Linguagem e framework do backend (NestJS, suporte nativo a cache em memória)
-- [ADR-017](#adr-017---estratégia-de-particionamentoarquivamento-de-histórico) - Estratégia de particionamento de histórico (crescimento de volume que motiva esta decisão)
+- [ADR-017](#adr-017---estratégia-de-particionamento-de-histórico) - Estratégia de particionamento de histórico (crescimento de volume que motiva esta decisão)
 - ADR-021 - Provedor de nuvem e topologia de hospedagem (restrição de custo mínimo de infraestrutura)
 
 
