@@ -1,4 +1,4 @@
-# Registro de Decisões de Arquitetura 4 ‐ Banco de Dados
+# Banco de Dados
 
 ### Status
 **🟢 Decidido e documentado**<br/>
