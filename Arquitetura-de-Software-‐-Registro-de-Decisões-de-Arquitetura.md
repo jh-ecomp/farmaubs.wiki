@@ -80,8 +80,8 @@ Esta decisão deve ser revisitada caso ocorra pelo menos uma das seguintes condi
 
 ## Decisões relacionadas
 - [ADR-002](#adr-002---estratégia-de-multi-tenancy) - Estratégia de multi-tenancy (município → unidade de saúde)
-- ADR-003 - Arquitetura interna do backend (hexagonal / ports & adapters)
-- ADR-004 - Estratégia de comunicação entre módulos internos (detalhamento do outbox pattern)
+- [ADR-003](#adr-003---arquitetura-interna-do-backend:-hexagonal-+-ports-&-adapters) - Arquitetura interna do backend: Hexagonal + Ports & Adapters
+- [ADR-004](#adr-004---estratégia-de-comunicação-entre-módulos-internos) - Estratégia de comunicação entre módulos internos
 
 ## ADR-002 - Estratégia de multi-tenancy
 
@@ -168,7 +168,7 @@ Esta decisão deve ser revisitada caso ocorra pelo menos uma das seguintes condi
 - ADR-016 - Modelagem multi-tenant no banco (detalhamento de schema, índices e políticas de RLS)
 - ADR-018 - Política de retenção e expurgo de dados pessoais (LGPD)
 
-## ADR-003 - Arquitetura interna do backend (Hexagonal / Ports & Adapters)
+## ADR-003 - Arquitetura interna do backend: Hexagonal + Ports & Adapters
 
 ### Contexto
 
@@ -320,7 +320,3 @@ Esta decisão deve ser revisitada caso:
 - ADR-001 - Estilo de decomposição e comunicação (monolito modular; origem do compromisso de outbox pattern)
 - ADR-003 - Arquitetura interna do backend (regra de comunicação via portas)
 - ADR-009 - Processamento de relatórios e exportações (detalhamento do uso do outbox para RF020/RF021)
-
-
-
-
