@@ -1,8 +1,8 @@
 # Registro de Decisões de Arquitetura II ‐ Backend
 
 ### Status
-**🟢 Decidido e documentado**
-**🗓️ Última atualização em 20/07/2026**
+**🟢 Decidido e documentado**<bbr/>
+**🗓️ Última atualização em 24/07/2026**
 
 ## ADR-005 - Linguagem e framework do backend
 
