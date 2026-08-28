@@ -70,8 +70,8 @@ Esta decisão deve ser revisitada caso:
 - A equipe de frontend cresça para múltiplos desenvolvedores, cenário em que a maior estruturação imposta por um framework como Angular poderia voltar a ser vantajosa.
 
 ### Decisões relacionadas
-- [[ADR-005|Registro de Decisões de Arquitetura II ‐ Backend#adr-005---linguagem-e-framework-do-backend]] - Linguagem e framework do backend (critério de mercado de trabalho e material em português)
-- [[ADR-007|Registro de Decisões de Arquitetura II ‐ Backend#adr-007---estratégia-de-api]] - Estratégia de API (consumida pelo frontend definido aqui)
+- [[ADR-005|Registro de Decisões de Arquitetura 2 ‐ Backend#adr-005---linguagem-e-framework-do-backend]] - Linguagem e framework do backend (critério de mercado de trabalho e material em português)
+- [[ADR-007|Registro de Decisões de Arquitetura 2 ‐ Backend#adr-007---estratégia-de-api]] - Estratégia de API (consumida pelo frontend definido aqui)
 - [ADR-012](#adr-012---estratégia-de-renderização) - Estratégia de renderização
 - [ADR-013](#adr-013---gerenciamento-de-estado-no-cliente) - Gerenciamento de estado no cliente
 - [ADR-014](#adr-014---resiliência-offlineconexão-instável) - Resiliência offline/conexão instável
@@ -133,7 +133,7 @@ Esta decisão deve ser revisitada caso:
 - O tamanho do bundle JavaScript cresça a ponto de comprometer o requisito de tempo de carregamento (NF007) mesmo após aplicação de divisão de código.
 
 ### Decisões relacionadas
-- [[ADR-007|Registro de Decisões de Arquitetura II ‐ Backend#adr-007---estratégia-de-api]] - Estratégia de API (consumida via chamadas HTTP do cliente)
+- [[ADR-007|Registro de Decisões de Arquitetura 2 ‐ Backend#adr-007---estratégia-de-api]] - Estratégia de API (consumida via chamadas HTTP do cliente)
 - [ADR-011](#adr-011---framework-de-front-end) - Framework de frontend (React com Vite)
 - [ADR-014](#adr-014---resiliência-offlineconexão-instável) - Resiliência offline/conexão instável
 
@@ -193,8 +193,8 @@ Esta decisão deve ser revisitada caso:
 - O estado de cliente/UI cresça a ponto de o uso de múltiplos Contexts aninhados se tornar difícil de manter ou gerar re-renderizações desnecessárias de forma mensurável.
 
 ### Decisões relacionadas
-- [[ADR-006|Registro de Decisões de Arquitetura II ‐ Backend#adr-006---modelo-de-autenticação-e-autorização]] - Modelo de autenticação e autorização (origem do contexto de usuário/escopo de tenant)
-- [[ADR-007|Registro de Decisões de Arquitetura II ‐ Backend#adr-007---estratégia-de-api]] - Estratégia de API (consumida via TanStack Query)
+- [[ADR-006|Registro de Decisões de Arquitetura 2 ‐ Backend#adr-006---modelo-de-autenticação-e-autorização]] - Modelo de autenticação e autorização (origem do contexto de usuário/escopo de tenant)
+- [[ADR-007|Registro de Decisões de Arquitetura 2 ‐ Backend#adr-007---estratégia-de-api]] - Estratégia de API (consumida via TanStack Query)
 - [ADR-011](#adr-011---framework-de-front-end) - Framework de frontend (React)
 - [ADR-014](#adr-014---resiliência-offlineconexão-instável) - Resiliência offline/conexão instável (apoiada na centralização de mutações via TanStack Query)
 
@@ -256,7 +256,7 @@ Esta decisão deve ser revisitada, com prioridade alta, assim que houver dados r
 - Padrões de operação concorrente que informem a estratégia de resolução de conflito necessária para uma fila offline (ex.: o mesmo lote sendo alterado localmente por dois dispositivos que sincronizam depois).
 
 ### Decisões relacionadas
-- [[ADR-004|Registro de Decisões de Arquitetura I ‐ Arquitetura de Software#adr-004---estratégia-de-comunicação-entre-módulos-internos]] - Estratégia de comunicação entre módulos internos (mesmo raciocínio de proporcionalidade aplicado ao outbox pattern)
+- [[ADR-004|Registro de Decisões de Arquitetura 1 ‐ Arquitetura de Software#adr-004---estratégia-de-comunicação-entre-módulos-internos]] - Estratégia de comunicação entre módulos internos (mesmo raciocínio de proporcionalidade aplicado ao outbox pattern)
 - [ADR-011](#adr-011---framework-de-front-end) - Framework de frontend (React, ecossistema de PWA)
 - [ADR-012](#adr-012---estratégia-de-renderização) - Estratégia de renderização (SPA como base compatível com service worker)
 - [ADR-013](#adr-013---gerenciamento-de-estado-no-cliente) - Gerenciamento de estado no cliente (centralização de mutações via TanStack Query, pré-condição estrutural desta decisão)
