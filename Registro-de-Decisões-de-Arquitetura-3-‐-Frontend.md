@@ -1,4 +1,4 @@
-# Registro de Decisões de Arquitetura III ‐ Frontend
+# Frontend
 
 ### Status
 **🟢 Decidido e documentado**<br/>
