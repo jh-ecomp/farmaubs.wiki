@@ -73,8 +73,8 @@ Esta decisão deve ser revisitada caso:
 - [[ADR-005|Registro de Decisões de Arquitetura II ‐ Backend#adr-005---linguagem-e-framework-do-backend]] - Linguagem e framework do backend (critério de mercado de trabalho e material em português)
 - [[ADR-007|Registro de Decisões de Arquitetura II ‐ Backend#adr-007---estratégia-de-api]] - Estratégia de API (consumida pelo frontend definido aqui)
 - [ADR-012](#adr-012---estratégia-de-renderização) - Estratégia de renderização
-- [ADR-013](#adr-01---gerenciamento-de-estado-no-cliente) - Gerenciamento de estado no cliente
-- [ADR-014](#adr-014---resiliência-offline-conexão-instável) - Resiliência offline/conexão instável
+- [ADR-013](#adr-013---gerenciamento-de-estado-no-cliente) - Gerenciamento de estado no cliente
+- [ADR-014](#adr-014---resiliência-offlineconexão-instável) - Resiliência offline/conexão instável
 
 ## ADR-012 - Estratégia de renderização
 
@@ -134,8 +134,8 @@ Esta decisão deve ser revisitada caso:
 
 ### Decisões relacionadas
 - [[ADR-007|Registro de Decisões de Arquitetura II ‐ Backend#adr-007---estratégia-de-api]] - Estratégia de API (consumida via chamadas HTTP do cliente)
-- [ADR-011](#adr-11---framework-de-front-end) - Framework de frontend (React com Vite)
-- [ADR-014](#adr-014---resiliência-offline-conexão-instável) - Resiliência offline/conexão instável
+- [ADR-011](#adr-011---framework-de-front-end) - Framework de frontend (React com Vite)
+- [ADR-014](#adr-014---resiliência-offlineconexão-instável) - Resiliência offline/conexão instável
 
 ## ADR-013 - Gerenciamento de estado no cliente
 
@@ -195,8 +195,8 @@ Esta decisão deve ser revisitada caso:
 ### Decisões relacionadas
 - [[ADR-006|Registro de Decisões de Arquitetura II ‐ Backend#adr-006---modelo-de-autenticação-e-autorização]] - Modelo de autenticação e autorização (origem do contexto de usuário/escopo de tenant)
 - [[ADR-007|Registro de Decisões de Arquitetura II ‐ Backend#adr-007---estratégia-de-api]] - Estratégia de API (consumida via TanStack Query)
-- [ADR-011](#adr-11---framework-de-front-end) - Framework de frontend (React)
-- [ADR-014](#adr-014---resiliência-offline-conexão-instável) - Resiliência offline/conexão instável (apoiada na centralização de mutações via TanStack Query)
+- [ADR-011](#adr-011---framework-de-front-end) - Framework de frontend (React)
+- [ADR-014](#adr-014---resiliência-offlineconexão-instável) - Resiliência offline/conexão instável (apoiada na centralização de mutações via TanStack Query)
 
 ## ADR-014 - Resiliência offline/conexão instável
 
@@ -257,7 +257,7 @@ Esta decisão deve ser revisitada, com prioridade alta, assim que houver dados r
 
 ### Decisões relacionadas
 - [[ADR-004|Registro de Decisões de Arquitetura I ‐ Arquitetura de Software#adr-004---estratégia-de-comunicação-entre-módulos-internos]] - Estratégia de comunicação entre módulos internos (mesmo raciocínio de proporcionalidade aplicado ao outbox pattern)
-- [ADR-011](#adr-11---framework-de-front-end) - Framework de frontend (React, ecossistema de PWA)
+- [ADR-011](#adr-011---framework-de-front-end) - Framework de frontend (React, ecossistema de PWA)
 - [ADR-012](#adr-012---estratégia-de-renderização) - Estratégia de renderização (SPA como base compatível com service worker)
-- [ADR-013](#adr-01---gerenciamento-de-estado-no-cliente) - Gerenciamento de estado no cliente (centralização de mutações via TanStack Query, pré-condição estrutural desta decisão)
+- [ADR-013](#adr-013---gerenciamento-de-estado-no-cliente) - Gerenciamento de estado no cliente (centralização de mutações via TanStack Query, pré-condição estrutural desta decisão)
 
