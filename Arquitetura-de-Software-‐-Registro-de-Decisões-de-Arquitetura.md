@@ -80,7 +80,7 @@ Esta decisão deve ser revisitada caso ocorra pelo menos uma das seguintes condi
 
 ## Decisões relacionadas
 - [ADR-002](#adr-002---estratégia-de-multi-tenancy) - Estratégia de multi-tenancy (município → unidade de saúde)
-- [ADR-003](#adr-003---arquitetura-interna-do-backend:-hexagonal-+-ports-&-adapters) - Arquitetura interna do backend: Hexagonal + Ports & Adapters
+- [ADR-003](#adr-003---arquitetura-interna-do-backend-hexagonal--ports--adapters) - Arquitetura interna do backend: Hexagonal + Ports & Adapters
 - [ADR-004](#adr-004---estratégia-de-comunicação-entre-módulos-internos) - Estratégia de comunicação entre módulos internos
 
 ## ADR-002 - Estratégia de multi-tenancy
