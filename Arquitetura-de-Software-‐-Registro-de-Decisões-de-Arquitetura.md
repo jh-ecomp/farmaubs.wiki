@@ -79,7 +79,7 @@ Esta decisão deve ser revisitada caso ocorra pelo menos uma das seguintes condi
 - Disciplina de engenharia é necessária para manter as fronteiras internas dos módulos limpas - sem essa disciplina, o monolito modular tende a degradar para um "monolito espaguete" ao longo do tempo. Esse risco é meritório o suficiente para ser reforçado pelo ADR-003.
 
 ## Decisões relacionadas
-- [ADR-002](#ADR-002-estratégia-de-multi-tenancy) - Estratégia de multi-tenancy (município → unidade de saúde)
+- [ADR-002](#adr-002---estratégia-de-multi-tenancy) - Estratégia de multi-tenancy (município → unidade de saúde)
 - ADR-003 - Arquitetura interna do backend (hexagonal / ports & adapters)
 - ADR-004 - Estratégia de comunicação entre módulos internos (detalhamento do outbox pattern)
 
