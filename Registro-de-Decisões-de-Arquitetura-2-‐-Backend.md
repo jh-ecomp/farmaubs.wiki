@@ -1,4 +1,4 @@
-# Registro de Decisões de Arquitetura II ‐ Backend
+Backend
 
 ### Status
 **🟢 Decidido e documentado**<br/>
