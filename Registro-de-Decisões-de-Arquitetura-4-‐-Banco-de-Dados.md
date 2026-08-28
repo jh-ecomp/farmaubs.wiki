@@ -135,6 +135,133 @@ Esta decisão deve ser revisitada caso:
 - [[ADR-002|Registro de Decisões de Arquitetura I ‐ Arquitetura de Software#adr-002---estratégia-de-multi-tenancy]] - Estratégia de multi-tenancy (row-level, RLS)
 - [[ADR-003|Registro de Decisões de Arquitetura I ‐ Arquitetura de Software#adr-003---arquitetura-interna-do-backend-hexagonal--ports--adapters]] - Arquitetura interna do backend (interceptor de propagação de contexto como parte do adaptador de repositório)
 - [[ADR-006|Registro de Decisões de Arquitetura II ‐ Backend#adr-006---modelo-de-autenticação-e-autorização]] - Modelo de autenticação e autorização (origem do escopo de tenant na sessão)
--[ADR-015](#adr-015---sgbd) - SGBD (PostgreSQL, suporte nativo a RLS)
+- [ADR-015](#adr-015---sgbd) - SGBD (PostgreSQL, suporte nativo a RLS)
 - [ADR-017](#adr-017---estratégia-de-particionamentoarquivamento-de-histórico) - Estratégia de particionamento/arquivamento de histórico
+
+## ADR-017 - Estratégia de particionamento de histórico
+
+### Contexto
+
+As tabelas de histórico do FarmaUBS - dispensas (RF010, RF012), movimentações de estoque (RF008, RF009, RF011) e log de auditoria (RF028, NF018) - crescem continuamente ao longo da operação do sistema e, dado o roadmap de expansão para múltiplos municípios (ADR-001), podem atingir volume relevante em poucos anos de operação.
+
+Este ADR tem escopo deliberadamente reduzido: não decide a estratégia completa de retenção, expurgo ou arquivamento em armazenamento frio (isso é responsabilidade do ADR-018, ainda não priorizado). O objetivo aqui é decidir apenas **a chave de particionamento futura** dessas tabelas, de forma que elas já nasçam desenhadas corretamente - trocar a chave de particionamento de uma tabela após ela já conter dados de produção exige uma migração de schema custosa e arriscada, o que este ADR busca evitar por antecipação.
+
+Critério de decisão: a chave de particionamento deve refletir o padrão real de consulta mais comum sobre essas tabelas. Os requisitos funcionais que consultam essas tabelas - RF012 (histórico de dispensas filtrado por período), RF014 (histórico de inventários por período), RF020/RF021 (relatórios por período) e RF028 (log de auditoria filtrado por período) - filtram predominantemente por janela de tempo.
+
+#### Opções avaliadas
+
+**A - Particionamento por tempo (competência mês/ano, sobre a coluna de data da operação)**
+
+Vantagens: alinhado ao padrão de consulta real do domínio, no qual praticamente todos os filtros relevantes sobre essas tabelas são por período. Permite *partition pruning* nativo do PostgreSQL - uma consulta filtrando por um intervalo recente toca apenas as partições relevantes, contribuindo diretamente para o cumprimento de NF007 (consultas em até 2 segundos) e NF008 (relatórios em até 30 segundos) à medida que o histórico cresce ao longo dos anos. Torna a futura implementação de arquivamento (ADR-018) direta: uma partição antiga pode ser desanexada (`DETACH PARTITION`) e movida para armazenamento frio sem afetar partições recentes.
+
+Desvantagens: não contribui para isolamento entre tenants - mas isso não é papel esperado do particionamento neste desenho, já resolvido pelo RLS definido nos ADR-002 e ADR-016.
+
+**B - Particionamento por tenant (`municipio_id`)**
+
+Vantagens: isolaria fisicamente os dados de cada cliente em sua própria partição.
+
+Desvantagens: contradiz diretamente a razão de ser da decisão tomada no ADR-002, que optou por isolamento row-level reforçado por RLS especificamente para evitar o overhead operacional de estruturas físicas por tenant (alternativa já comparada e rejeitada naquele ADR frente a schema-per-tenant). Particionar por `municipio_id` recriaria esse overhead em outra camada, exigindo criação de nova partição a cada novo município cliente. Não beneficia o padrão de consulta real do sistema, que filtra predominantemente por período, não por tenant isoladamente.
+
+**C - Particionamento composto (`municipio_id` + período)**
+
+Vantagens: nenhuma vantagem adicional identificada sobre a opção A isoladamente, dado que o isolamento de tenant já é resolvido pelo RLS.
+
+Desvantagens: combina a complexidade de gerenciamento de partição por cliente (desvantagem da opção B) com a granularidade de tempo (já suficiente na opção A), sem benefício adicional. Complexidade desproporcional ao estágio atual do produto, na mesma linha de raciocínio que já levou à rejeição de chaves compostas de tenant no ADR-016.
+
+**D - Não definir chave de particionamento agora, decidindo apenas quando o volume justificar**
+
+Vantagens: nenhum esforço de modelagem adicional no curto prazo.
+
+Desvantagens: é exatamente o risco que este ADR existe para evitar - sem uma coluna de data explícita, não-nula e indexada desenhada desde o início como futura chave de partição, uma decisão tardia exigiria reescrever a tabela inteira com o sistema já em produção, a migração custosa que motivou a criação deste ADR.
+
+### Decisão
+
+Adotar **particionamento por tempo (competência mês/ano)**, sobre a coluna de data de cada operação, como chave de particionamento futura das tabelas `dispensas`, `movimentacoes_estoque` e `log_auditoria`, com as seguintes definições:
+
+- Cada uma dessas tabelas deve possuir, desde a sua criação, uma coluna de data explícita e não-nula (a própria coluna de timestamp da operação, ou uma coluna de competência derivada dela), desenhada como a futura chave de partição.
+- Um índice sobre essa coluna é criado desde o início, o que já produz parte do ganho de desempenho de consulta por período mesmo antes de o particionamento físico ser ativado.
+- A **implementação física do particionamento declarativo nativo do PostgreSQL permanece adiada** nesta fase - o volume de dados atual não a justifica. A conversão para tabela particionada de fato é registrada como gatilho de revisão explícito (ver seção "Revisão"), a ser executada quando o ADR-018 (retenção/arquivamento) for priorizado, ou quando o volume de linhas atingir um patamar mensurável que comprometa o desempenho de consulta.
+
+### Consequências
+
+**Positivas**
+- As tabelas de histórico nascem desenhadas corretamente para uma futura conversão em tabelas particionadas, sem exigir migração custosa de schema em produção quando essa necessidade se tornar real.
+- Índice sobre a coluna de data já traz parte do ganho de desempenho de consulta por período desde o primeiro sprint, mesmo sem particionamento físico ativo.
+- Caminho direto para a implementação do ADR-018 (arquivamento por desanexação de partições antigas), quando esse ADR for priorizado.
+
+**Negativas / trade-offs assumidos**
+- O ganho de desempenho do *partition pruning* em si só se realiza quando o particionamento físico for de fato ativado - até lá, o benefício desta decisão é limitado ao índice sobre a coluna de data e à ausência de necessidade de migração futura.
+- Fica sob responsabilidade do time de arquitetura monitorar o crescimento real dessas tabelas para acionar o gatilho de revisão no momento adequado, evitando que a ativação do particionamento físico seja postergada além do necessário.
+
+### Revisão
+
+Esta decisão deve ser revisitada, com prioridade para conversão em tabela particionada de fato, quando ocorrer pelo menos uma das seguintes condições:
+- O ADR-018 (política de retenção e expurgo de dados) for priorizado para discussão e implementação.
+- O volume de linhas de qualquer uma das tabelas `dispensas`, `movimentacoes_estoque` ou `log_auditoria` atingir um patamar que comece a comprometer, de forma mensurável, o cumprimento de NF007 ou NF008.
+
+### Decisões relacionadas
+- [[ADR-002|Registro de Decisões de Arquitetura I ‐ Arquitetura de Software#adr-002---estratégia-de-multi-tenancy]] - Estratégia de multi-tenancy (isolamento resolvido por RLS, não por particionamento)
+- [ADR-015](#adr-015---sgbd) - SGBD (PostgreSQL, suporte nativo a particionamento declarativo)
+- [ADR-016](#adr-016---modelagem-multi-tenant-no-banco) - Modelagem multi-tenant no banco (chave primária simples, sem chave composta)
+- [ADR-018](#adr-018---política-de-retenção-e-expurgo-de-dados-pessoais-LGPD) - Política de retenção e expurgo de dados pessoais (LGPD) - ainda não priorizado
+
+## ADR-018 - Política de retenção e expurgo de dados pessoais (LGPD)
+
+## ADR-019 - Estratégia de cache
+
+### Contexto
+
+Os dashboards de indicadores (RF018) e a curva ABC (RF019) exibem dados calculados - consumo médio diário e mensal, tempo médio de permanência em prateleira, cobertura de estoque em dias, classificação ABC - não simples leituras diretas de tabela. O NF007 exige carregamento do dashboard em até 3 segundos e retorno de consultas/filtros em até 2 segundos, para bases de até 12 meses de histórico.
+
+Com a volumetria atual (poucas UBSs parceiras, teto de planejamento de algumas centenas de requisições simultâneas, conforme já caracterizado desde a fase de levantamento de requisitos arquiteturais), é provável que consultas diretas ao PostgreSQL, mesmo recalculando os indicadores a cada requisição, já atendam ao NF007 sem necessidade de cache. No entanto, o NF007 é um requisito contínuo, não uma validação pontual - à medida que o histórico cresce ao longo dos anos (motivação da própria estratégia de particionamento do ADR-017), consultas de agregação sobre os indicadores tendem a ficar mais custosas.
+
+#### Opções avaliadas
+
+**A - Sem cache, consulta direta ao PostgreSQL a cada requisição**
+
+Vantagens: nenhuma infraestrutura nova; nenhuma complexidade de invalidação de cache, historicamente uma fonte comum de erro em software; dado sempre atualizado, sem risco de exibir indicador desatualizado ao farmacêutico. Com os índices já antecipados no ADR-017 (coluna de data indexada) e a volumetria atual, atende provavelmente ao NF007 sem esforço adicional no curto prazo.
+
+Desvantagens: o tempo de consulta tende a crescer com o volume de histórico acumulado ao longo dos anos, podendo eventualmente comprometer o NF007 sem nenhuma camada de mitigação prevista desde já.
+
+**B - Cache de aplicação em memória (in-process, ex.: `cache-manager` do NestJS, sem Redis)**
+
+Vantagens: nenhuma infraestrutura nova - executa dentro do próprio processo Node.js já decidido no ADR-005. Resolve o caso de uso mais comum: o mesmo farmacêutico atualizando repetidamente a mesma tela de dashboard em um curto intervalo de tempo. Simples de implementar e de remover, caso se mostre desnecessário.
+
+Desvantagens: o cache não é compartilhado entre múltiplas instâncias da aplicação, caso ela venha a ser escalada horizontalmente no futuro - cada instância manteria seu próprio cache, potencialmente inconsistente entre si. O cache é perdido a cada reinício do container - aceitável, dado que os dados armazenados são inteiramente recalculáveis a partir do banco de dados, não constituindo perda de informação.
+
+**C - Redis dedicado**
+
+Vantagens: cache compartilhado entre múltiplas instâncias da aplicação, caso essa necessidade venha a existir; suporta mecanismos de invalidação mais sofisticados (pub/sub, TTL granular por chave).
+
+Desvantagens: introduz infraestrutura nova - mais um serviço para operar, monitorar e manter na VPS de custo mínimo definida no ADR-021, sem justificativa de necessidade real no cenário atual. Resolve um problema de escala horizontal que o ADR-001 já caracterizou como não necessário nesta fase, dado o teto de volumetria projetado.
+
+### Decisão
+
+Adotar **cache de aplicação em memória** (opção B), com **TTL curto (60 a 120 segundos)**, aplicado especificamente aos endpoints de indicadores e dashboard definidos em RF018 e RF019.
+
+Esta escolha equilibra proporcionalidade entre custo e benefício: é mais barato e operacionalmente mais simples que Redis - que resolveria um problema de escala horizontal inexistente no cenário atual - e mais resiliente ao crescimento contínuo do volume de histórico do que a ausência total de cache, amortecendo o custo crescente de consultas de agregação sem introduzir infraestrutura adicional.
+
+### Consequências
+
+**Positivas**
+- Redução do custo de consultas de agregação repetidas em curtos intervalos de tempo, sem infraestrutura adicional.
+- Nenhuma complexidade de invalidação distribuída de cache, dado que o TTL curto naturalmente expira o dado sem necessidade de mecanismo explícito de invalidação.
+- Mitigação parcial e antecipada do risco de degradação de desempenho à medida que o histórico cresce ao longo dos anos, sem custo de infraestrutura hoje.
+
+**Negativas / trade-offs assumidos**
+- Um indicador exibido pode estar até 60–120 segundos desatualizado em relação ao estado real do banco de dados - aceitável dado que os indicadores de RF018/RF019 são de natureza analítica e gerencial, não operações que exigem consistência imediata.
+- Caso a aplicação venha a ser escalada horizontalmente no futuro (múltiplas réplicas atrás de um balanceador de carga), o cache em memória por instância deixa de ser suficiente, exigindo reavaliação desta decisão.
+
+### Revisão
+
+Esta decisão deve ser revisitada caso:
+- A aplicação passe a ser executada em múltiplas instâncias/réplicas simultâneas, cenário em que o cache em memória por instância se torna insuficiente e a introdução de Redis passa a se justificar.
+- O tempo de consulta dos indicadores, mesmo com o cache em memória, comece a comprometer o cumprimento do NF007 de forma mensurável, à medida que o histórico cresce.
+
+### Decisões relacionadas
+- [[ADR-001|Registro de Decisões de Arquitetura I ‐ Arquitetura de Software#adr-001---estilo-de-decomposição-e-comunicação-da-arquitetura]] - Estilo de decomposição e comunicação (ausência de necessidade de escala horizontal nesta fase)
+- [[ADR-005|Registro de Decisões de Arquitetura II ‐ Backend#adr-005---linguagem-e-framework-do-backend]] - Linguagem e framework do backend (NestJS, suporte nativo a cache em memória)
+- [ADR-017](#adr-017---estratégia-de-particionamentoarquivamento-de-histórico) - Estratégia de particionamento de histórico (crescimento de volume que motiva esta decisão)
+- ADR-021 - Provedor de nuvem e topologia de hospedagem (restrição de custo mínimo de infraestrutura)
+
 
