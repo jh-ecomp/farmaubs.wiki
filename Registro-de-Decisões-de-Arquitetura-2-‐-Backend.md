@@ -70,7 +70,7 @@ Esta decisão deve ser revisitada caso:
 - Uma necessidade futura de processamento pesado (ex.: geração de relatório para grande volume histórico) exija uma linguagem com melhor desempenho computacional do que a stack escolhida oferece.
 
 ### Decisões relacionadas
-- [[ADR-003|Registro de Decisões de Arquitetura I ‐ Arquitetura de Software#adr-003---arquitetura-interna-do-backend-hexagonal--ports--adapters]] - Arquitetura interna do backend: Hexagonal + Ports & Adapters
+- [[ADR-003|Registro de Decisões de Arquitetura 1 ‐ Arquitetura de Software#adr-003---arquitetura-interna-do-backend-hexagonal--ports--adapters]] - Arquitetura interna do backend: Hexagonal + Ports & Adapters
 - [ADR-006](#adr-006---modelo-de-autenticação-e-autorização) - Modelo de autenticação/autorização
 - [ADR-007](#adr-007---estratégia-de-api) - Estratégia de API
 - [ADR-008](#adr-008---consistência-transacional-em-operações-de-estoque) - Consistência transacional em operações de estoque
@@ -134,8 +134,8 @@ Esta decisão deve ser revisitada caso:
 - Surja um requisito de integração com autenticação institucional (gov.br ou similar) que exija adaptação do `AuthProvider` além do previsto nesta decisão.
 
 ### Decisões relacionadas
-- [[ADR-002|Registro de Decisões de Arquitetura I ‐ Arquitetura de Software#adr-002---estratégia-de-multi-tenancy]] - Estratégia de multi-tenancy (escopo `municipio_id`/`unidade_id` carregado na sessão)
-- [[ADR-003|Registro de Decisões de Arquitetura I ‐ Arquitetura de Software#adr-003---arquitetura-interna-do-backend-hexagonal--ports--adapters]] - Arquitetura interna do backend (isolamento do mecanismo de autenticação via porta)
+- [[ADR-002|Registro de Decisões de Arquitetura 1 ‐ Arquitetura de Software#adr-002---estratégia-de-multi-tenancy]] - Estratégia de multi-tenancy (escopo `municipio_id`/`unidade_id` carregado na sessão)
+- [[ADR-003|Registro de Decisões de Arquitetura 1 ‐ Arquitetura de Software#adr-003---arquitetura-interna-do-backend-hexagonal--ports--adapters]] - Arquitetura interna do backend (isolamento do mecanismo de autenticação via porta)
 - [ADR-005](#adr-005---linguagem-e-framework-do-backend) - Linguagem e framework do backend (NestJS, Guards de autorização)
 - ADR-019 - Estratégia de cache (possível evolução futura para cache de sessão)
 
@@ -200,10 +200,10 @@ Esta decisão deve ser revisitada caso:
 - O número de endpoints agregadores de dashboard cresça a ponto de a duplicação de lógica de agregação se tornar um problema de manutenção relevante.
 
 ### Decisões relacionadas
-- [[ADR-003|Registro de Decisões de Arquitetura I ‐ Arquitetura de Software#adr-003---arquitetura-interna-do-backend-hexagonal--ports--adapters]] - Arquitetura interna do backend (mapeamento endpoint → caso de uso)
+- [[ADR-003|Registro de Decisões de Arquitetura 1 ‐ Arquitetura de Software#adr-003---arquitetura-interna-do-backend-hexagonal--ports--adapters]] - Arquitetura interna do backend (mapeamento endpoint → caso de uso)
 - [ADR-005](#adr-005---linguagem-e-framework-do-backend) - Linguagem e framework do backend (NestJS, suporte nativo a OpenAPI/Swagger)
 - [ADR-006](#adr-006---modelo-de-autenticação-e-autorização) - Modelo de autenticação e autorização (aplicação de RBAC por endpoint)
-- ADR-011 - Framework de frontend (consumidor da API definida aqui)
+- [[ADR-011|Registro de Decisões de Arquitetura 3 ‐ Frontend#adr-011---framework-de-front-end]] - Framework de frontend (consumidor da API definida aqui)
 
 ## ADR-008 - Consistência transacional em operações de estoque
 
@@ -266,10 +266,10 @@ Esta decisão deve ser revisitada caso:
 - A regra de ordenação consistente de bloqueio se mostre insuficiente para eliminar impasses em operações que envolvam múltiplos lotes, exigindo um mecanismo mais robusto de prevenção de deadlock.
 
 ### Decisões relacionadas
-- [[ADR-002|Registro de Decisões de Arquitetura I ‐ Arquitetura de Software#adr-002---estratégia-de-multi-tenancy]] - Estratégia de multi-tenancy (banco PostgreSQL)
-- [[ADR-003|Registro de Decisões de Arquitetura I ‐ Arquitetura de Software#adr-003---arquitetura-interna-do-backend-hexagonal--ports--adapters]] - Arquitetura interna do backend (bloqueio implementado no adaptador de repositório)
-- [[ADR-004|Registro de Decisões de Arquitetura I ‐ Arquitetura de Software#adr-004---estratégia-de-comunicação-entre-módulos-internos]] - Estratégia de comunicação entre módulos internos (efeitos assíncronos disparados após commit, fora do escopo transacional do bloqueio)
-- ADR-015 - SGBD (PostgreSQL, suporte nativo a `SELECT ... FOR UPDATE`)
+- [[ADR-002|Registro de Decisões de Arquitetura 1 ‐ Arquitetura de Software#adr-002---estratégia-de-multi-tenancy]] - Estratégia de multi-tenancy (banco PostgreSQL)
+- [[ADR-003|Registro de Decisões de Arquitetura 1 ‐ Arquitetura de Software#adr-003---arquitetura-interna-do-backend-hexagonal--ports--adapters]] - Arquitetura interna do backend (bloqueio implementado no adaptador de repositório)
+- [[ADR-004|Registro de Decisões de Arquitetura 1 ‐ Arquitetura de Software#adr-004---estratégia-de-comunicação-entre-módulos-internos]] - Estratégia de comunicação entre módulos internos (efeitos assíncronos disparados após commit, fora do escopo transacional do bloqueio)
+- [[ADR-015|Registro de Decisões de Arquitetura 4 ‐ Banco de Dados#adr-015---sgbd]] - SGBD (PostgreSQL, suporte nativo a `SELECT ... FOR UPDATE`)
 
 ## ADR-009 - Processamento de relatórios e exportações
 
@@ -336,11 +336,11 @@ Esta decisão deve ser revisitada caso:
 - O volume de arquivos gerados exija uma política de expurgo mais sofisticada ou armazenamento externo dedicado, em vez de disco local da VPS.
 
 ### Decisões relacionadas
-- [[ADR-004|Registro de Decisões de Arquitetura I ‐ Arquitetura de Software#adr-004---estratégia-de-comunicação-entre-módulos-internos]] - Estratégia de comunicação entre módulos internos (outbox pattern, origem da distinção síncrono/assíncrono)
+- [[ADR-004|Registro de Decisões de Arquitetura 1 ‐ Arquitetura de Software#adr-004---estratégia-de-comunicação-entre-módulos-internos]] - Estratégia de comunicação entre módulos internos (outbox pattern, origem da distinção síncrono/assíncrono)
 - [ADR-005](#adr-005---linguagem-e-framework-do-backend) - Linguagem e framework do backend (Node.js, origem do risco de bloqueio do event loop)
 - [ADR-006](#adr-006---modelo-de-autenticação-e-autorização) - Modelo de autenticação e autorização (aplicado ao download de relatórios)
 - [ADR-007](#adr-007---estratégia-de-api) - Estratégia de API (padrão REST para o endpoint de status de geração)
-- ADR-017 - Estratégia de particionamento de histórico (crescimento de volume que caracteriza RF020/RF021 como "pesados")
+- [[ADR-017|Registro de Decisões de Arquitetura 4 ‐ Banco de Dados#adr-017---estratégia-de-particionamento-de-histórico]] - Estratégia de particionamento de histórico (crescimento de volume que caracteriza RF020/RF021 como "pesados")
 - ADR-021 - Provedor de nuvem e topologia de hospedagem (armazenamento em disco local da VPS)
 - ADR-023 - Containerização e orquestração (worker do outbox no mesmo container)
 
@@ -401,8 +401,8 @@ Esta decisão deve ser revisitada, com prioridade a ser avaliada a qualquer mome
 Este gatilho permanece deliberadamente aberto e deve ser reavaliado periodicamente pelo time de arquitetura, não apenas mediante ocorrência de um evento específico único.
 
 ### Decisões relacionadas
-- [[ADR-001|Registro de Decisões de Arquitetura I ‐ Arquitetura de Software#adr-001---estilo-de-decomposição-e-comunicação-da-arquitetura]] - Estilo de decomposição e comunicação (monolito modular, ausência de justificativa para extração de serviço)
-- [[ADR-003|Registro de Decisões de Arquitetura I ‐ Arquitetura de Software#adr-003---arquitetura-interna-do-backend-hexagonal--ports--adapters]] - Arquitetura interna do backend (caso de uso explícito para regra de negócio relevante)
-- ADR-017 - Estratégia de particionamento de histórico (crescimento do volume de dados históricos relevante para a revisão futura)
+- [[ADR-001|Registro de Decisões de Arquitetura 1 ‐ Arquitetura de Software#adr-001---estilo-de-decomposição-e-comunicação-da-arquitetura]] - Estilo de decomposição e comunicação (monolito modular, ausência de justificativa para extração de serviço)
+- [[ADR-003|Registro de Decisões de Arquitetura 1 ‐ Arquitetura de Software#adr-003---arquitetura-interna-do-backend-hexagonal--ports--adapters]] - Arquitetura interna do backend (caso de uso explícito para regra de negócio relevante)
+- [[ADR-017|Registro de Decisões de Arquitetura 4 ‐ Banco de Dados#adr-017---estratégia-de-particionamento-de-histórico]] - Estratégia de particionamento de histórico (crescimento do volume de dados históricos relevante para a revisão futura)
 - ADR-030 - Estratégia de testes (teste unitário obrigatório para o caso de uso deste motor de cálculo)
 
