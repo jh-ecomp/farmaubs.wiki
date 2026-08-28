@@ -164,9 +164,9 @@ Esta decisão deve ser revisitada caso ocorra pelo menos uma das seguintes condi
 
 ### Decisões relacionadas
 - [ADR-001](#adr-001---estilo-de-decomposição-e-comunicação-da-arquitetura) - Estilo de decomposição e comunicação da arquitetura
-- ADR-015 - SGBD (PostgreSQL, pré-requisito para RLS conforme descrito aqui)
-- ADR-016 - Modelagem multi-tenant no banco (detalhamento de schema, índices e políticas de RLS)
-- ADR-018 - Política de retenção e expurgo de dados pessoais (LGPD)
+- [[ADR-015|Registro de Decisões de Arquitetura 4 ‐ Banco de Dados#adr-015---sgbd]] - SGBD (PostgreSQL, pré-requisito para RLS conforme descrito aqui)
+- [[ADR-016|Registro de Decisões de Arquitetura 4 ‐ Banco de Dados#adr-016---modelagem-multi-tenant-no-banco]] - Modelagem multi-tenant no banco (detalhamento de schema, índices e políticas de RLS)
+- [[ADR-018|Registro de Decisões de Arquitetura 4 ‐ Banco de Dados#adr-018---política-de-retenção-e-expurgo-de-dados-pessoais-LGPD]] - Política de retenção e expurgo de dados pessoais (LGPD) - ainda não priorizado
 
 ## ADR-003 - Arquitetura interna do backend: Hexagonal + Ports & Adapters
 
@@ -319,4 +319,4 @@ Esta decisão deve ser revisitada caso:
 ### Decisões relacionadas
 - [ADR-001](#adr-001---estilo-de-decomposição-e-comunicação-da-arquitetura) - Estilo de decomposição e comunicação da arquitetura
 - [ADR-003](#adr-003---arquitetura-interna-do-backend-hexagonal--ports--adapters) - Arquitetura interna do backend: Hexagonal + Ports & Adapters
-- ADR-009 - Processamento de relatórios e exportações (detalhamento do uso do outbox para RF020/RF021)
+- [[ADR-009|Registro de Decisões de Arquitetura 2 ‐ Backend#adr-009---processamento-de-relatórios-e-exportações]] - Processamento de relatórios e exportações (detalhamento do uso do outbox para RF020/RF021)
